@@ -9,10 +9,9 @@ jobs:
     steps:
       - run: |
           dayOfWeek=$(date +%u)
-          if($dayOfWeek>5)
-          {
+          if [ "$dayOfWeek" -gt 5 ]; then
             exit 1
-          }
+          fi
   job2:
     runs-on: ubuntu-latest
     needs: job1
